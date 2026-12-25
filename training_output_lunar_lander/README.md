@@ -13,6 +13,7 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 | Algorithm | Mean reward | Std | Lowest | Episodes >= 200 | Mean length | Training steps | Training time |
 |---|---|---|---|---|---|---|---|
 | [DQN](../src/deep-q-learning/) | 247.57 | 54.46 | 56.57 | 84% | 345 | 500 episodes | not recorded |
+| [VPG](../src/vanilla-policy-gradient/) | 265.69 | 27.11 | 79.86 | 99% | 259 | 3 million | 13 min |
 
 ## Continuous Actions (`LunarLander-v3`, `continuous=True`)
 

@@ -88,9 +88,9 @@ uv run jupyter notebook
     ```bash
     uv run python src/run-lunar-lander/LunarLander_in_Action_PyTorch.py
     ```
-  - ONNX: export your policy and update the ONNX path in `LunarLander_in_Action_ONNX.py`, then launch:
+  - ONNX: pass the path of any exported policy, discrete or continuous. Without a path, the viewer flies the trained DQN:
     ```bash
-    uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py
+    uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py <policy>.onnx
     ```
 
 ---

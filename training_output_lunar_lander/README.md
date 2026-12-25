@@ -17,6 +17,7 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 | [REINFORCE](../src/vanilla-policy-gradient/) | 257.63 | 50.20 | -24.46 | 96% | 278 | 8 million | 34 min |
 | [A2C](../src/advantage-actor-critic/) | 267.17 | 48.13 | 28.02 | 95% | 218 | 10 million | 13 min |
 | [TRPO](../src/trust-region-policy-optimization/) | 281.61 | 18.18 | 242.44 | 100% | 174 | 3 million | 9 min |
+| [PPO](../src/proximal-policy-optimization/) | 276.14 | 18.17 | 234.13 | 100% | 208 | 2 million | 4 min |
 
 ## Continuous Actions (`LunarLander-v3`, `continuous=True`)
 

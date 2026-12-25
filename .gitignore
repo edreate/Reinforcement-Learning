@@ -1,3 +1,7 @@
+# Seddler training data
+training_output_seddler/pre-training-data
+training_output_seddler/pre-training-cache
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

@@ -203,10 +203,10 @@ def compute_action_scores(
 # `total_timesteps` is the length of its benchmark runs, because the default of 200,000
 # steps allows only 50 actor updates:
 # https://spinningup.openai.com/en/latest/spinningup/bench.html
-# Only `policy_learning_rate` is tuned for Lunar Lander: Spinning Up's 3e-4 is too slow
-# for one actor update per batch, and the lander only learns to hover in 3 million steps.
-# The seed and the number of evaluation episodes are our own. Spinning Up also
-# smooths (GAE) and normalizes the advantages, which this script leaves out.
+# Only `policy_learning_rate` is tuned for Lunar Lander: at Spinning Up's 3e-4 the lander
+# learns no more than hovering in 3 million steps. The seed and the number of evaluation
+# episodes are our own. Spinning Up also smooths (GAE) and normalizes the advantages,
+# which this script leaves out.
 @dataclass
 class VPGTrainingConfig:
     seed: int = 42
@@ -218,6 +218,12 @@ class VPGTrainingConfig:
     value_learning_rate: float = 1e-3
     value_updates: int = 80  # gradient steps of the critic per batch
     eval_episodes: int = 100
+
+
+# REINFORCE needs two more tuned values. Its scores have no baseline, so its gradient is
+# noisier. Batches four times as large reduce the noise, and more steps make up for the
+# fewer updates.
+REINFORCE_SETTINGS = {"steps_per_update": 16_000, "total_timesteps": 8_000_000}
 
 
 def policy_loss_function(
@@ -419,8 +425,9 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> None:
     arguments = parse_arguments()
+    settings = {} if arguments.action_score == "advantage" else REINFORCE_SETTINGS
     training_config = VPGTrainingConfig(
-        seed=arguments.seed, action_score=arguments.action_score
+        seed=arguments.seed, action_score=arguments.action_score, **settings
     )
 
     # Initialize environment (discrete actions)

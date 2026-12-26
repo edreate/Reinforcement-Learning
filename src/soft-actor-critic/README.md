@@ -1,6 +1,11 @@
 # Soft Actor-Critic (SAC)
 
-This project implements **Soft Actor-Critic (SAC)** using PyTorch and Gymnasium's Lunar Lander with continuous actions. The actor describes a random action, one mean and one spread for each of the two engines, and is rewarded for landing well while staying random. The temperature alpha sets the price of that randomness and is learned during training.
+This project implements **Soft Actor-Critic (SAC)** using PyTorch and Gymnasium's Lunar Lander, once with continuous and once with discrete actions. The actor is rewarded for landing well while staying random. The temperature alpha sets the price of that randomness and is learned during training.
+
+| Script | Actions | The actor returns |
+|---|---|---|
+| `01_soft_actor_critic.py` | continuous | one mean and one spread for each of the two engines |
+| `02_discrete_soft_actor_critic.py` | discrete | one probability for each of the four actions |
 
 ## 📦 Installation
 
@@ -29,21 +34,27 @@ uv add swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxscript on
 Run the training from the repository's main folder:
 
 ```Bash
-# About 1 hour on a laptop GPU (RTX 3000 Ada), or 2.5 hours next to other runs
+# Continuous: about 1 hour on a laptop GPU (RTX 3000 Ada), or 2.5 hours next to other runs
 uv run python src/soft-actor-critic/01_soft_actor_critic.py
+
+# Discrete: about 3 hours on the same GPU next to other runs
+uv run python src/soft-actor-critic/02_discrete_soft_actor_critic.py
 ```
 
-`--seed` sets another random seed. The script writes the training plot into this folder and the trained policy into `training_output_lunar_lander/continuous/`. It uses an NVIDIA GPU if there is one, which was 2.7 times as fast here as one CPU core.
+`--seed` sets another random seed. Each script writes the training plot into this folder and the trained policy into `training_output_lunar_lander/`. It uses an NVIDIA GPU if there is one, which was 2.7 times as fast here as one CPU core for the continuous version.
 
-Watch the trained policy land:
+Watch the trained policies land:
 
 ```Bash
 uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output_lunar_lander/continuous/soft_actor_critic_lunar_lander/trained_sac_2026-12-26_17-36.onnx
+uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output_lunar_lander/discrete/discrete_soft_actor_critic_lunar_lander/trained_discrete_sac_2026-12-26_21-46.onnx
 ```
 
 ## 📊 Results
 
 Mean reward of the final policy over 100 episodes that training never saw, acting without randomness. Lunar Lander counts as solved at 200.
+
+### Continuous Actions
 
 | Training steps | Seed 42 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Seed 5 | Seed 6 | Seed 7 | Seed 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -60,6 +71,23 @@ What the runs showed:
 - **Temperature**: alpha falls from 1 to about 0.1 in the first 100,000 steps, and the entropy reaches its target of -2 after about 25,000.
 
 ![SAC training](soft_actor_critic_training_results.png)
+
+### Discrete Actions
+
+| Settings | Seed 42 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Training steps |
+|---|---|---|---|---|---|---|
+| **This script** | 277.2 | 272.6 | 259.8 | 281.2 | 278.1 | 1,000,000 |
+| Learning rate falling to 0 | 275.8 | 156.0 | 274.3 | - | - | 500,000 |
+
+Most settings are those of [Xu et al.](https://arxiv.org/abs/2112.02852), and none was changed. The settings were chosen on seeds 42, 1 and 2. Seeds 3 and 4 only check them.
+
+What the runs showed:
+
+- **Shorter training**: with half the steps and a learning rate that falls to 0, as in the continuous version, one of three runs learned to hover and never got past it. The two changes were tested together, so we cannot say which one matters.
+- **Dips**: the policy can get worse for a while. In short checks of 20 episodes every 50,000 steps, seed 2 fell from 261 to 126 at 450,000 steps and from 284 to 146 at 900,000, and was above 260 again at the next check.
+- **Entropy and temperature**: the entropy reaches its target of 0.69 by about step 15,000 and stays there. Alpha falls from 1 to between 0.1 and 0.6 and keeps moving, and it neither ran away nor dropped to 0.
+
+![Discrete SAC training](discrete_soft_actor_critic_training_results.png)
 
 ## 📝 Notes
 

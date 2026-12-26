@@ -18,6 +18,7 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 | [A2C](../src/advantage-actor-critic/) | 267.17 | 48.13 | 28.02 | 95% | 218 | 10 million | 13 min |
 | [TRPO](../src/trust-region-policy-optimization/) | 281.61 | 18.18 | 242.44 | 100% | 174 | 3 million | 9 min |
 | [PPO](../src/proximal-policy-optimization/) | 276.14 | 18.17 | 234.13 | 100% | 208 | 2 million | 4 min |
+| [Discrete SAC](../src/soft-actor-critic/) | 278.47 | 17.92 | 237.11 | 100% | 198 | 1 million | 190 min, GPU*** |
 
 ## Continuous Actions (`LunarLander-v3`, `continuous=True`)
 
@@ -32,3 +33,4 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 - One policy per algorithm says little about how reliable the algorithm is. The README in each algorithm's folder also lists the scores of other training seeds.
 - \* Measured with nine other training runs on the same machine, which slow each other down.
 - \** Measured with three to six other training runs on the same GPU. Alone, the script ran at about 158 steps per second in a short test, which would be about one hour.
+- \*** Measured with two to five other training runs on the same GPU.

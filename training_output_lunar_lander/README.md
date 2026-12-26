@@ -23,10 +23,12 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 
 | Algorithm | Mean reward | Std | Lowest | Episodes >= 200 | Mean length | Training steps | Training time |
 |---|---|---|---|---|---|---|---|
-| [TD3](../src/deterministic-actor-critic/) | 261.19 | 57.04 | 25.06 | 94% | 193 | 500,000 | 192 min* |
+| [TD3](../src/deterministic-actor-critic/) | 261.19 | 57.04 | 25.06 | 94% | 193 | 500,000 | 192 min, CPU* |
+| [SAC](../src/soft-actor-critic/) | 269.52 | 26.46 | 51.88 | 99% | 198 | 500,000 | 153 min, GPU** |
 
 ## Notes
 
-- Training time is the wall-clock time of one run on one core of an Intel i9-13980HX, without a GPU.
+- Training time is the wall-clock time of one run. Unless the table says GPU, it is on one core of an Intel i9-13980HX. GPU means an NVIDIA RTX 3000 Ada (laptop) and one core of the same processor.
 - One policy per algorithm says little about how reliable the algorithm is. The README in each algorithm's folder also lists the scores of other training seeds.
 - \* Measured with nine other training runs on the same machine, which slow each other down.
+- \** Measured with three to six other training runs on the same GPU. Alone, the script ran at about 158 steps per second in a short test, which would be about one hour.

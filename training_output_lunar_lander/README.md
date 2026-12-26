@@ -23,8 +23,10 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 
 | Algorithm | Mean reward | Std | Lowest | Episodes >= 200 | Mean length | Training steps | Training time |
 |---|---|---|---|---|---|---|---|
+| [TD3](../src/deterministic-actor-critic/) | 261.19 | 57.04 | 25.06 | 94% | 193 | 500,000 | 192 min* |
 
 ## Notes
 
 - Training time is the wall-clock time of one run on one core of an Intel i9-13980HX, without a GPU.
 - One policy per algorithm says little about how reliable the algorithm is. The README in each algorithm's folder also lists the scores of other training seeds.
+- \* Measured with nine other training runs on the same machine, which slow each other down.

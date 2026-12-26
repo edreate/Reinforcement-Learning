@@ -12,7 +12,8 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 
 | Algorithm | Mean reward | Std | Lowest | Episodes >= 200 | Mean length | Training steps | Training time |
 |---|---|---|---|---|---|---|---|
-| [DQN](../src/deep-q-learning/) | 247.57 | 54.46 | 56.57 | 84% | 345 | 500 episodes | not recorded |
+| [DQN, notebook](../src/deep-q-learning/) | 247.57 | 54.46 | 56.57 | 84% | 345 | 500 episodes | not recorded |
+| [DQN, script](../src/deep-q-learning/) | 258.61 | 46.94 | 56.96 | 91% | 297 | 379,275 (1,000 episodes) | 24 min, CPU**** |
 | [VPG](../src/vanilla-policy-gradient/) | 265.69 | 27.11 | 79.86 | 99% | 259 | 3 million | 13 min |
 | [REINFORCE](../src/vanilla-policy-gradient/) | 257.63 | 50.20 | -24.46 | 96% | 278 | 8 million | 34 min |
 | [A2C](../src/advantage-actor-critic/) | 267.17 | 48.13 | 28.02 | 95% | 218 | 10 million | 13 min |
@@ -34,3 +35,4 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 - \* Measured with nine other training runs on the same machine, which slow each other down.
 - \** Measured with three to six other training runs on the same GPU. Alone, the script ran at about 158 steps per second in a short test, which would be about one hour.
 - \*** Measured with two to five other training runs on the same GPU.
+- \**** Measured with two other DQN runs on the CPU and three runs of another algorithm on the GPU.

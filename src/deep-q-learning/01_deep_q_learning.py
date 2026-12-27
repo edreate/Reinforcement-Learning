@@ -1,6 +1,9 @@
-"""Deep Q-Learning (DQN) on Lunar Lander with discrete actions.
+"""Deep Q-Learning (DQN) and Double DQN on Lunar Lander with discrete actions.
+
+One setting switches between the algorithms:
 
 uv run python src/deep-q-learning/01_deep_q_learning.py
+uv run python src/deep-q-learning/01_deep_q_learning.py --algorithm double_dqn
 """
 
 import argparse
@@ -11,6 +14,7 @@ from collections import deque
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal, get_args
 
 import gymnasium as gym
 import numpy as np
@@ -25,6 +29,8 @@ from utils.model_saver import save_lunar_model_onnx, save_model_pytorch
 from utils.plot_rl_results import plot_training_statistics
 
 REPOSITORY_FOLDER = Path(__file__).resolve().parents[2]
+
+Algorithm = Literal["dqn", "double_dqn"]
 
 
 @dataclass
@@ -146,9 +152,11 @@ def select_action_epsilon_greedy(
 # - total_episodes is 500 there. We doubled it, because with 500 episodes one of our
 #   three training seeds stayed below a mean reward of 200.
 # - eval_episodes is 5 there, too few for a reliable average.
+# Double DQN uses the same settings.
 @dataclass
 class DQNTrainingConfig:
     seed: int = 42
+    algorithm: Algorithm = "dqn"
     total_episodes: int = 1000
     replay_buffer_capacity: int = 100_000
     batch_size: int = 128
@@ -164,14 +172,19 @@ class DQNTrainingConfig:
 
 
 def compute_td_targets(
+    online_q_net: nn.Module,
     target_q_net: nn.Module,
     non_final_next_states: torch.Tensor,
     non_final_mask: torch.Tensor,
     rewards: torch.Tensor,
     dones: torch.Tensor,
     gamma: float,
+    algorithm: Algorithm,
 ) -> torch.Tensor:
-    """Compute one-step TD targets (no gradients through target network).
+    """Compute one-step TD targets (no gradients through either network).
+
+    DQN:        the target network chooses the next action and gives its value.
+    Double DQN: the online network chooses it, the target network gives its value.
 
     Shapes:
         rewards:   (B,)
@@ -183,10 +196,14 @@ def compute_td_targets(
 
     if non_final_next_states.numel() > 0:
         with torch.inference_mode():
-            max_next_q = (
-                target_q_net(non_final_next_states).max(dim=1).values
-            )  # (num_non_final,)
-        next_state_values[non_final_mask] = max_next_q
+            next_q = target_q_net(non_final_next_states)  # (num_non_final, n_actions)
+            choosing_q = (
+                online_q_net(non_final_next_states)
+                if algorithm == "double_dqn"
+                else next_q
+            )
+            next_actions = choosing_q.argmax(dim=1, keepdim=True)  # (num_non_final, 1)
+            next_state_values[non_final_mask] = next_q.gather(1, next_actions).squeeze(1)
 
     targets = rewards + gamma * (1.0 - dones) * next_state_values
     return targets  # (B,)
@@ -294,7 +311,7 @@ def optimize_dqn_step(
 
     Pipeline:
         - sample (B transitions) -> tensors on device
-        - compute targets y_t using target network
+        - compute targets y_t (Double DQN also needs the online network here)
         - compute loss Huber(Q_theta - y)
         - backprop, (optionally) clip grads, optimizer step
         - soft-update target by tau
@@ -312,12 +329,14 @@ def optimize_dqn_step(
     )
 
     targets = compute_td_targets(
+        online_q_net=online_q,
         target_q_net=target_q,
         non_final_next_states=non_final_next_states,
         non_final_mask=non_final_mask,
         rewards=rewards,
         dones=dones,
         gamma=training_config.gamma,
+        algorithm=training_config.algorithm,
     )
 
     loss = dqn_loss(
@@ -470,11 +489,17 @@ def parse_arguments() -> argparse.Namespace:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--seed", type=int, default=DQNTrainingConfig.seed)
+    parser.add_argument(
+        "--algorithm", choices=get_args(Algorithm), default=DQNTrainingConfig.algorithm
+    )
     return parser.parse_args()
 
 
 def main() -> None:
-    training_config = DQNTrainingConfig(seed=parse_arguments().seed)
+    arguments = parse_arguments()
+    training_config = DQNTrainingConfig(
+        seed=arguments.seed, algorithm=arguments.algorithm
+    )
 
     # PyTorch draws the initial weights. `random` draws the batches and random actions.
     # The environment gets its seed at its first reset, in the training function.
@@ -533,11 +558,14 @@ def main() -> None:
 
     evaluate_policy(target_q, training_config, device)
 
+    # The notebook's plot keeps its own name, so DQN's plot here is called dqn_script
+    is_double = training_config.algorithm == "double_dqn"
+    plot_name = "double_dqn" if is_double else "dqn_script"
     plot_training_statistics(
         episode_rewards=episode_rewards,
         episode_lengths=episode_lengths,
-        title="Deep Q-Learning Training Results",
-        save_path=str(Path(__file__).with_name("dqn_script_training_results.png")),
+        title=f"{'Double DQN' if is_double else 'Deep Q-Learning'} Training Results",
+        save_path=str(Path(__file__).with_name(f"{plot_name}_training_results.png")),
         window=25,
         show=False,
     )
@@ -547,8 +575,8 @@ def main() -> None:
     model_save_path = (
         REPOSITORY_FOLDER
         / "training_output_lunar_lander/discrete"
-        / "deep_q_network_lunar_lander"
-        / "trained_dqn"
+        / f"{'double_' if is_double else ''}deep_q_network_lunar_lander"
+        / f"trained_{training_config.algorithm}"
     )
     save_model_pytorch(target_q, model_save_path)
     save_lunar_model_onnx(target_q, model_save_path)

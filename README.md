@@ -55,19 +55,21 @@ uv run jupyter notebook
 
 <p align="center">
   <b>This repository tracks the main algorithms from the Deep RL course.</b><br/>
-  Completed ones link to full lessons, others are marked <i>Coming Soon!</i>
+  Each one links to its code, usage and training results.
 </p>
 
 ### ✅ Available Now
 - [**Tabular Q-Learning**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/q-learning) – start with the introductory notebook and walk through a simple 2×3 grid world, then try the stochastic/complex variant to stress-test your policy updates (`src/q-learning/q_learning.ipynb`, `q_learning_2x3_simple_world.ipynb`).
 - [**Deep Q-Learning**](https://github.com/edreate/Deep_Reinforcement_Learning/blob/main/01_deep_q_learning.ipynb)
   Learn how DQN scales beyond Q-tables and train agents directly with neural networks.
+- [**Vanilla Policy Gradient (VPG) and REINFORCE**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/vanilla-policy-gradient) – direct optimization of a stochastic policy, with and without a value baseline
+- [**Advantage Actor–Critic (A2C)**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/advantage-actor-critic) – a policy and a value function that learn together from short rollouts
+- [**Trust Region Policy Optimization (TRPO)**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/trust-region-policy-optimization) – policy updates with a limit on how far the policy may move
+- [**Proximal Policy Optimization (PPO)**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/proximal-policy-optimization) – stable updates with a simple clipped objective
+- [**DDPG and TD3**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/deterministic-actor-critic) – deterministic policies for continuous actions
+- [**Soft Actor–Critic (SAC)**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/soft-actor-critic) – maximum entropy learning for continuous and discrete actions
 
-### 🔜 Coming Soon
-- **Vanilla Policy Gradient (VPG)** – direct optimization of stochastic policies  
-- **Actor–Critic (A2C)** – combining value functions with policy learning  
-- **Proximal Policy Optimization (PPO)** – stable, scalable policy gradients  
-- **Advanced Methods** – SAC and more
+All of them are trained on Lunar Lander and [compared on the same 100 episodes](https://github.com/edreate/Reinforcement-Learning/tree/main/training_output_lunar_lander).
 
 <p align="center">
   🚧 More lessons and code will be added as the course grows!

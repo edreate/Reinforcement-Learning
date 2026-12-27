@@ -62,6 +62,7 @@ uv run jupyter notebook
 - [**Tabular Q-Learning**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/q-learning) – start with the introductory notebook and walk through a simple 2×3 grid world, then try the stochastic/complex variant to stress-test your policy updates (`src/q-learning/q_learning.ipynb`, `q_learning_2x3_simple_world.ipynb`).
 - [**Deep Q-Learning**](https://github.com/edreate/Deep_Reinforcement_Learning/blob/main/01_deep_q_learning.ipynb)
   Learn how DQN scales beyond Q-tables and train agents directly with neural networks.
+- [**Double DQN**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/deep-q-learning) – DQN with a second opinion: one network chooses the next action, the other one scores it
 - [**Vanilla Policy Gradient (VPG) and REINFORCE**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/vanilla-policy-gradient) – direct optimization of a stochastic policy, with and without a value baseline
 - [**Advantage Actor–Critic (A2C)**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/advantage-actor-critic) – a policy and a value function that learn together from short rollouts
 - [**Trust Region Policy Optimization (TRPO)**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/trust-region-policy-optimization) – policy updates with a limit on how far the policy may move

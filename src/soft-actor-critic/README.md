@@ -7,7 +7,7 @@ This project implements **Soft Actor-Critic (SAC)** using PyTorch and Gymnasium'
 | `01_soft_actor_critic.py` | continuous | one mean and one spread for each of the two engines |
 | `02_discrete_soft_actor_critic.py` | discrete | one probability for each of the four actions |
 
-## 📦 Installation
+## Installation
 
 Install the required dependencies using one of the following methods.
 
@@ -29,7 +29,7 @@ uv pip install swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxs
 uv add swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxscript onnxruntime
 ```
 
-## 🚀 Usage
+## Usage
 
 Run the training from the repository's main folder:
 
@@ -50,7 +50,7 @@ uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output
 uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output_lunar_lander/discrete/discrete_soft_actor_critic_lunar_lander/trained_discrete_sac_2026-12-26_21-46.onnx
 ```
 
-## 📊 Results
+## Results
 
 Mean reward of the final policy over 100 episodes that training never saw, acting without randomness. Lunar Lander counts as solved at 200.
 
@@ -89,7 +89,7 @@ What the runs showed:
 
 ![Discrete SAC training](discrete_soft_actor_critic_training_results.png)
 
-## 📝 Notes
+## Notes
 
 -   Make sure `swig` is installed before installing Box2D dependencies.    
 -   Box2D environments may require additional system libraries depending on your OS.

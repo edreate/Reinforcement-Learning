@@ -8,7 +8,7 @@ This project implements **REINFORCE** and **Vanilla Policy Gradient (VPG)** usin
 | `reward_to_go` | REINFORCE | return after the action |
 | `full_return` | REINFORCE in its simplest form | return of the whole episode, the same for every action |
 
-## 📦 Installation
+## Installation
 
 Install the required dependencies using one of the following methods.
 
@@ -30,7 +30,7 @@ uv pip install swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxs
 uv add swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxscript onnxruntime
 ```
 
-## 🚀 Usage
+## Usage
 
 Run the training from the repository's main folder:
 
@@ -51,7 +51,7 @@ uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output
 uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output_lunar_lander/discrete/reinforce_lunar_lander/trained_reinforce_2026-12-25_22-28.onnx
 ```
 
-## 📊 Results
+## Results
 
 Mean reward of the final policy over 100 episodes that training never saw, always taking the most likely action. Lunar Lander counts as solved at 200.
 
@@ -73,7 +73,7 @@ What the tuning showed:
 
 ![REINFORCE training](reinforce_training_results.png)
 
-## 📝 Notes
+## Notes
 
 -   Make sure `swig` is installed before installing Box2D dependencies.    
 -   Box2D environments may require additional system libraries depending on your OS.

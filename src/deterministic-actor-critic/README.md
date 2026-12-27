@@ -7,7 +7,7 @@ This project implements **Twin Delayed Deep Deterministic Policy Gradient (TD3)*
 | `td3` (default) | 2, the lower score counts | at every second critic update | yes |
 | `ddpg` | 1 | at every critic update | no |
 
-## 📦 Installation
+## Installation
 
 Install the required dependencies using one of the following methods.
 
@@ -29,7 +29,7 @@ uv pip install swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxs
 uv add swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxscript onnxruntime
 ```
 
-## 🚀 Usage
+## Usage
 
 Run the training from the repository's main folder:
 
@@ -52,7 +52,7 @@ uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output
 
 The script uses a GPU if there is one. The policies here were trained on the CPU, and a GPU does not repeat their numbers exactly.
 
-## 📊 Results
+## Results
 
 Mean reward of the final policy over 100 episodes that training never saw, acting without noise. Lunar Lander counts as solved at 200.
 
@@ -102,7 +102,7 @@ What the tuning showed:
 
 ![DDPG training](ddpg_training_results.png)
 
-## 📝 Notes
+## Notes
 
 -   Make sure `swig` is installed before installing Box2D dependencies.    
 -   Box2D environments may require additional system libraries depending on your OS.

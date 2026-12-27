@@ -2,7 +2,7 @@
 
 This project implements **Proximal Policy Optimization (PPO)** using PyTorch and Gymnasium's Lunar Lander with discrete actions. Actor and critic take many small gradient steps on every batch. The clipped objective removes the reward for moving an action's probability further than 20% away from the policy that collected the batch.
 
-## 📦 Installation
+## Installation
 
 Install the required dependencies using one of the following methods.
 
@@ -24,7 +24,7 @@ uv pip install swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxs
 uv add swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxscript onnxruntime
 ```
 
-## 🚀 Usage
+## Usage
 
 Run the training from the repository's main folder:
 
@@ -41,7 +41,7 @@ Watch the trained policy land:
 uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output_lunar_lander/discrete/proximal_policy_optimization_lunar_lander/trained_ppo_2026-12-26_00-35.onnx
 ```
 
-## 📊 Results
+## Results
 
 Mean reward of the final policy over 100 episodes that training never saw, always taking the most likely action. Lunar Lander counts as solved at 200.
 
@@ -66,7 +66,7 @@ What the tuning showed:
 
 ![Proximal Policy Optimization training](proximal_policy_optimization_training_results.png)
 
-## 📝 Notes
+## Notes
 
 -   Make sure `swig` is installed before installing Box2D dependencies.    
 -   Box2D environments may require additional system libraries depending on your OS.

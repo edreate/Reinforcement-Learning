@@ -2,7 +2,7 @@
 
 This project implements the **Deep Q-Learning (DQN)** algorithm using PyTorch and Gymnasium environments (including Box2D environments such as LunarLander).
 
-## 📦 Installation
+## Installation
 
 Install the required dependencies using one of the following methods.
 
@@ -24,7 +24,7 @@ uv pip install swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxs
 uv add swig "gymnasium[box2d]" jupyter numpy torch matplotlib onnx onnxscript onnxruntime
 ```
 
-## 🚀 Usage
+## Usage
 
 Launch Jupyter Notebook:
 
@@ -51,7 +51,7 @@ Watch the trained policy land:
 uv run python src/run-lunar-lander/LunarLander_in_Action_ONNX.py training_output_lunar_lander/discrete/deep_q_network_lunar_lander/trained_dqn_2026-12-26_23-02.onnx
 ```
 
-## 📊 Results of the Script
+## Results of the Script
 
 Mean reward of the final policy over 100 episodes that training never saw, always taking the action with the highest Q-value. Lunar Lander counts as solved at 200.
 
@@ -70,7 +70,7 @@ What the runs showed:
 
 ![DQN training with the script](dqn_script_training_results.png)
 
-## 🔁 Double DQN
+## Double DQN
 
 Double DQN changes one thing: when the training target needs the value of the next state, the online network chooses the action and the target network gives its value, while DQN's target network does both. Choosing and scoring with the same network favours actions whose value it happens to overestimate, and the split is meant to reduce that.
 
@@ -108,7 +108,7 @@ So on Lunar Lander, with these settings, Double DQN does not show the benefit it
 ![Double DQN training](double_dqn_training_results.png)
 
 
-## 📝 Notes
+## Notes
 
 -   Make sure `swig` is installed before installing Box2D dependencies.    
 -   Box2D environments may require additional system libraries depending on your OS.

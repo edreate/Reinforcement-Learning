@@ -1,6 +1,6 @@
 # [**Edreate.com – Deep Reinforcement Learning Course**](https://edreate.com/courses/deep-reinforcement-learning/)
 
-Welcome 👋  
+Welcome  
 This repository contains the **codebase** used in lessons from Edreate’s Deep Reinforcement Learning (DRL) course.
 
 <p align="center">
@@ -9,18 +9,18 @@ This repository contains the **codebase** used in lessons from Edreate’s Deep 
   </a>
 </p>
 
-👉 For the **full learning experience**—including in-depth write-ups, mathematical formulas, video explanations, and structured chapters—visit the course page:  
-🔗 [edreate.com/courses/deep-reinforcement-learning](https://edreate.com/courses/deep-reinforcement-learning/)
+For the **full learning experience**—including in-depth write-ups, mathematical formulas, video explanations, and structured chapters—visit the course page:  
+[edreate.com/courses/deep-reinforcement-learning](https://edreate.com/courses/deep-reinforcement-learning/)
 
 ---
 
-## 🤝 Community
+## Community
 
 Join our [Discord server](https://discord.gg/KUstJ2jf) for learning, collaboration, and Q&A.
 
 ---
 
-## 🚀 Setup Instructions
+## Setup Instructions
 
 For complete setup details, see:  
 [Setting Up Coding Environment and Dependencies](https://edreate.com/courses/deep-reinforcement-learning/setting-up-for-rl-course/setting-up-coding-environment-and-dependencies/)
@@ -47,18 +47,18 @@ source .venv/bin/activate
 uv run jupyter notebook
 ```
 
-💡 You can also use your favorite code editor (VS Code, PyCharm, etc.).
+You can also use your favorite code editor (VS Code, PyCharm, etc.).
 
 ---
 
-## 🌟 Algorithms Covered (Course Highlights)
+## Algorithms Covered (Course Highlights)
 
 <p align="center">
   <b>This repository tracks the main algorithms from the Deep RL course.</b><br/>
   Each one links to its code, usage and training results.
 </p>
 
-### ✅ Available Now
+### Available Now
 - [**Tabular Q-Learning**](https://github.com/edreate/Reinforcement-Learning/tree/main/src/q-learning) – start with the introductory notebook and walk through a simple 2×3 grid world, then try the stochastic/complex variant to stress-test your policy updates (`src/q-learning/q_learning.ipynb`, `q_learning_2x3_simple_world.ipynb`).
 - [**Deep Q-Learning**](https://github.com/edreate/Deep_Reinforcement_Learning/blob/main/01_deep_q_learning.ipynb)
   Learn how DQN scales beyond Q-tables and train agents directly with neural networks.
@@ -73,12 +73,12 @@ uv run jupyter notebook
 All of them are trained on Lunar Lander and [compared on the same 100 episodes](https://github.com/edreate/Reinforcement-Learning/tree/main/training_output_lunar_lander).
 
 <p align="center">
-  🚧 More lessons and code will be added as the course grows!
+  More lessons and code will be added as the course grows!
 </p>
     
 ---
 
-## 🏁 Benchmark & Use Trained Policies
+## Benchmark & Use Trained Policies
 
 - **Benchmark yourself**: run the interactive human baseline for Lunar Lander and see how your manual rewards compare.
   ```bash
@@ -98,7 +98,7 @@ All of them are trained on Lunar Lander and [compared on the same 100 episodes](
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the terms of the  
 [LICENSE](./LICENSE) file in the root of this repository.

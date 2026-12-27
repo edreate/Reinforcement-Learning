@@ -25,6 +25,7 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 
 | Algorithm | Mean reward | Std | Lowest | Episodes >= 200 | Mean length | Training steps | Training time |
 |---|---|---|---|---|---|---|---|
+| [DDPG](../src/deterministic-actor-critic/) | 229.68 | 88.99 | -269.23 | 88% | 285 | 600,000 | 163 min, CPU***** |
 | [TD3](../src/deterministic-actor-critic/) | 261.19 | 57.04 | 25.06 | 94% | 193 | 500,000 | 192 min, CPU* |
 | [SAC](../src/soft-actor-critic/) | 269.52 | 26.46 | 51.88 | 99% | 198 | 500,000 | 153 min, GPU** |
 
@@ -36,3 +37,4 @@ The policies act without exploration. Lunar Lander counts as solved at a mean re
 - \** Measured with three to six other training runs on the same GPU. Alone, the script ran at about 158 steps per second in a short test, which would be about one hour.
 - \*** Measured with two to five other training runs on the same GPU.
 - \**** Measured with two other DQN runs on the CPU and three runs of another algorithm on the GPU.
+- \***** Measured with three other DDPG runs on the CPU. DDPG is the least reliable algorithm here: only three of its six training seeds reach 200.

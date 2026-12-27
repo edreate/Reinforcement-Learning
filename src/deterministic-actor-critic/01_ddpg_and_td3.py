@@ -189,6 +189,7 @@ def soft_update(target_net: nn.Module, online_net: nn.Module, tau: float) -> Non
 # https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/td3/td3.py
 # https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/ddpg/ddpg.py
 # `gamma` and `total_timesteps` are tuned here: the Zoo's values leave TD3 below 200.
+# DDPG needs other values, see DDPG_SETTINGS.
 # The seed, the logging and the number of evaluation episodes are our own, too.
 # Stable-Baselines3 also adds the exploration noise to the random warm-up actions.
 @dataclass
@@ -220,6 +221,17 @@ class TD3TrainingConfig:
             self.n_critics = 1
             self.actor_delay = 1
             self.target_noise_std = 0.0
+
+
+# Tuned here for DDPG, which stays below 200 with the Zoo's values as well. Even with
+# these, it does not pass on every seed: its scores swing by 100 points and more during
+# training.
+DDPG_SETTINGS = {
+    "total_timesteps": 600_000,
+    "gamma": 0.98,  # the Zoo's value. TD3's 0.99 gave lower scores here.
+    "learning_rate": 3e-4,  # the Zoo uses 1e-3
+    "exploration_noise_std": 0.2,  # the Zoo uses 0.1
+}
 
 
 @torch.no_grad()
@@ -501,8 +513,9 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> None:
     arguments = parse_arguments()
+    tuned_settings = DDPG_SETTINGS if arguments.algorithm == "ddpg" else {}
     training_config = TD3TrainingConfig(
-        seed=arguments.seed, algorithm=arguments.algorithm
+        seed=arguments.seed, algorithm=arguments.algorithm, **tuned_settings
     )
 
     # PyTorch draws the initial weights and all noise, and `random` draws the batches.

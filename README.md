@@ -2,7 +2,7 @@ This repository contains the **codebase** used in lessons from Edreate’s Deep 
 
 <p align="center">
   <a href="https://edreate.com/courses/deep-reinforcement-learning/">
-    <img src="https://raw.githubusercontent.com/edreate/Brand-Identity-Media/main/Logo/RGB/Logo/SVG/EdReate_Logo.svg" alt="EdReate Logo" width="200"/>
+    <img src="https://raw.githubusercontent.com/edreate/Brand-Identity-Media/main/Logo/RGB/Logo/SVG/EdReate_Logo.svg" alt="EdReate Logo" width="100"/>
   </a>
 </p>
 

@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 from typing import Optional
 
@@ -313,13 +314,21 @@ def run_and_control_lunar_lander(
 
 
 if __name__ == "__main__":
-    # Point this to your ONNX file
-    MODEL_FILE_PATH = Path(
+    # Pass your ONNX file on the command line, or change the default here
+    DEFAULT_MODEL_FILE_PATH = Path(
         "training_output_lunar_lander/discrete/deep_q_network_lunar_lander/trained_dqn_2026-02-22_16-10.onnx"
     )
 
-    # Discrete agent -> False, Continuous agent -> True
-    CONTINUOUS = False
+    parser = argparse.ArgumentParser(description="Watch an ONNX policy fly Lunar Lander")
+    parser.add_argument(
+        "model_path", type=Path, nargs="?", default=DEFAULT_MODEL_FILE_PATH
+    )
+    MODEL_FILE_PATH = parser.parse_args().model_path
+
+    session = load_onnx_session(MODEL_FILE_PATH)
+
+    # Continuous policies return 2 engine values, discrete ones a score for each of 4 actions
+    CONTINUOUS = session.get_outputs()[0].shape[-1] == 2
 
     # If your continuous policy outputs unbounded values, set this True to squash to [-1, 1]
     APPLY_TANH = False
@@ -327,7 +336,6 @@ if __name__ == "__main__":
     print(f"Using ONNX model: {MODEL_FILE_PATH}")
     print(f"Action space type: {'Continuous' if CONTINUOUS else 'Discrete'}")
 
-    session = load_onnx_session(MODEL_FILE_PATH)
     run_and_control_lunar_lander(
         session, continuous=CONTINUOUS, apply_tanh=APPLY_TANH, render_fps=20
     )

@@ -1,7 +1,4 @@
-# [**Edreate.com – Deep Reinforcement Learning Course**](https://edreate.com/courses/deep-reinforcement-learning/)
-
-Welcome  
-This repository contains the **codebase** used in lessons from Edreate’s Deep Reinforcement Learning (DRL) course.
+This repository contains the **codebase** used in lessons from Edreate’s Deep Reinforcement Learning (DRL) course# [**Edreate.com – Deep Reinforcement Learning Course**](https://edreate.com/courses/deep-reinforcement-learning/)
 
 <p align="center">
   <a href="https://edreate.com/courses/deep-reinforcement-learning/">
